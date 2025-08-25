@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Auth System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-container" id="authContainer">
+        <!-- Login View -->
+        <div class="auth-view active" id="loginView">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>SecureApp</span>
+                    </div>
+                    <h2>Login</h2>
+                    <p>Please sign in to your account</p>
+                </div>
+
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group floating">
+                        <input type="email" id="loginEmail" required>
+                        <label for="loginEmail">Email Address</label>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+
+                    <div class="form-group floating">
+                        <input type="password" id="loginPassword" required>
+                        <label for="loginPassword">Password</label>
+                        <i class="fas fa-lock"></i>
+                        <button type="button" class="password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span class="btn-text">Sign In</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                    <div class="auth-footer">
+                        Don't have an account? <a href="#" class="auth-link" id="showRegister">Sign up</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Register View -->
+        <div class="auth-view" id="registerView">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>SecureApp</span>
+                    </div>
+                    <h2>Create Account</h2>
+                    <p>Get started with your secure account</p>
+                </div>
+
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group floating">
+                        <input type="text" id="registerName" required>
+                        <label for="registerName">Full Name</label>
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="form-group floating">
+                        <input type="email" id="registerEmail" required>
+                        <label for="registerEmail">Email Address</label>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+
+                    <div class="form-group floating">
+                        <input type="password" id="registerPassword" required>
+                        <label for="registerPassword">Password</label>
+                        <i class="fas fa-lock"></i>
+                        <button type="button" class="password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+
+                    <div class="form-group floating">
+                        <input type="password" id="registerConfirmPassword" required>
+                        <label for="registerConfirmPassword">Confirm Password</label>
+                        <i class="fas fa-lock"></i>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="termsAgreement" required>
+                            <span class="checkmark"></span>
+                            I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span class="btn-text">Create Account</span>
+                        <i class="fas fa-user-plus"></i>
+                    </button>
+
+                    <div class="auth-footer">
+                        Already have an account? <a href="#" class="auth-link" id="showLogin">Sign in</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div class="dashboard-view" id="dashboardView">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>SecureApp</span>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li class="active">
+                            <a href="#">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fas fa-user"></i>
+                                <span>Profile</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="user-profile">
+                        <div class="avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" id="dashboardUsername">User</span>
+                            <span class="user-email" id="dashboardEmail">user@example.com</span>
+                        </div>
+                    </div>
+                    <button id="logoutBtn" class="btn btn-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <header class="main-header">
+                    <h1>Dashboard</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-icon">
+                            <i class="fas fa-bell"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="content">
+                    <div class="welcome-card">
+                        <h2>Welcome back, <span id="welcomeUsername">User</span>!</h2>
+                        <p>You're logged in to your secure account.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
